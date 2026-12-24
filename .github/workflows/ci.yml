@@ -36,7 +36,9 @@ jobs:
       - name: Check dependency consistency
         run: |
           python -m pip check
-          pip-audit -r requirements.lock --no-deps
+          # CVE-2026-137940: Pillow ImageMath crash, no fixed release yet. The project
+          # never uses ImageMath. Remove this ignore once a patched Pillow is locked.
+          pip-audit -r requirements.lock --no-deps --ignore-vuln CVE-2026-137940
 
       - name: Compile and inspect CLI
         run: |
